@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<p>Voulez-vous suppprimer ce commentaire?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Oui, Supprimmer</button>
+</form>
+    
+{% endblock  %}

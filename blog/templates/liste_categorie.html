@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% for categorie in categories %}
+    <p> {{ categorie.nom_categorie}} </p>
+    <p> {{ categorie.description}} </p>
+    <hr>
+
+{% endfor %}
+{% endblock %}

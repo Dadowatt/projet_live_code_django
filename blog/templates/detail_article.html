@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <p> {{ article.categorie }} </p>
+    <h2> {{ article.titre }} </h2>
+    <p> {{ article.contenu }} </p>
+    <hr>
+        <div>
+            {% for comment in comments %}
+            <p>{{ comment.username }} - {{ comment.date_commentaire }} </p>
+            <p>{{ comment.message }}</p>
+
+            {% if user == comment.username %}
+            #la condition vérifie si cette commentaire appartient au user, d'afficher les 2 bouton, sinon les cacher 
+            <a href="{% url 'delete_comment' comment.id %}">Supprimer</a>
+            
+            <a href="{% url 'update_comment' comment.id %}">Modifier</a>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Publier</button>
+    </form>
+
+{% endblock %}

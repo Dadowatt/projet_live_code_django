@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% for article in articles %}
+    <p> {{ article.categorie }} </p>
+    <h2> {{ article.titre }} </h2>
+    <p> {{ article.contenu | linebreaks }} </p>
+    <a href="{% url 'detail_article' article.id %}">voir plus</a>
+    <hr>
+
+{% endfor %}
+{% endblock %}
